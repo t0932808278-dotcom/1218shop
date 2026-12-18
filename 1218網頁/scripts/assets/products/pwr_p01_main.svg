@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </radialGradient>
+    <linearGradient id="metalSlab" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkPlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg2)"/>
+  <g opacity="0.12" stroke="#38BDF8" stroke-width="1">
+    <circle cx="400" cy="300" r="190" fill="none" stroke-dasharray="6 6"/>
+    <circle cx="400" cy="300" r="240" fill="none"/>
+  </g>
+  <ellipse cx="400" cy="495" rx="150" ry="20" fill="#000" opacity="0.6"/>
+  <!-- Slim Titanium MagSafe Powerbank -->
+  <rect x="275" y="110" width="250" height="365" rx="28" fill="url(#metalSlab)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="285" y="120" width="230" height="345" rx="22" fill="url(#darkPlate)"/>
+  <!-- Magnetic Coil Ring -->
+  <circle cx="400" cy="265" r="76" fill="none" stroke="#38BDF8" stroke-width="14" opacity="0.85"/>
+  <circle cx="400" cy="265" r="76" fill="none" stroke="#E0F2FE" stroke-width="2" stroke-dasharray="10 6"/>
+  <rect x="391" y="362" width="18" height="44" rx="9" fill="#38BDF8" opacity="0.85"/>
+  <!-- Battery Dots -->
+  <circle cx="370" cy="435" r="4" fill="#38BDF8"/>
+  <circle cx="390" cy="435" r="4" fill="#38BDF8"/>
+  <circle cx="410" cy="435" r="4" fill="#38BDF8"/>
+  <circle cx="430" cy="435" r="4" fill="#475569"/>
+  <text x="330" y="160" fill="#94A3B8" font-family="monospace" font-size="15" font-weight="700" letter-spacing="3">CORE-5000</text>
+  <text x="40" y="565" fill="#38BDF8" font-family="monospace" font-size="13" letter-spacing="2" opacity="0.85">ULTRA-SLIM MAGSAFE 8.9mm</text>
+</svg>

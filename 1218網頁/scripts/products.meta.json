@@ -1,0 +1,140 @@
+[
+  {
+    "id": "prod-001",
+    "sku": "S01",
+    "name": "MAG-X1 航太鋁合金磁吸折疊手機支架",
+    "category": "磁吸支架",
+    "price": 890,
+    "originalPrice": 1280,
+    "badge": "旗艦熱銷",
+    "variants": ["鈦原色 / Titanium Silver", "深空灰 / Space Gray"],
+    "famiUrl": "https://famistore.famiport.com.tw/famistore/users/6370082/merchandises/6b24ca22605544d771eb4762",
+    "imageSource": {
+      "categoryCode": "stand",
+      "skuCode": "s01",
+      "role": "main",
+      "fileName": "stand_s01_main.png"
+    },
+    "shortDesc": "N52 強磁環 × 雙軸精密阻尼，一秒展開穩固支撐手機與平板",
+    "specs": {
+      "material": "CNC 航太鋁合金 + 矽膠防滑墊 + N52 釹鐵硼磁環",
+      "size": "折疊 132 × 68 × 14 mm / 重量 185g",
+      "package": "主體支架、引磁環貼片、質感收納袋"
+    }
+  },
+  {
+    "id": "prod-002",
+    "sku": "O01",
+    "name": "OLAF-01 歐拉限量燈芯絨帽絨毛吊飾",
+    "category": "潮流選物",
+    "price": 450,
+    "originalPrice": 590,
+    "badge": "限量選品",
+    "variants": ["經典藍帽款", "禮盒限定組"],
+    "famiUrl": "https://famistore.famiport.com.tw/famistore/users/6370082/merchandises/6b24c75b9926c1df82146af6",
+    "imageSource": {
+      "categoryCode": "ola",
+      "skuCode": "o01",
+      "role": "main",
+      "fileName": "ola_o01_main.jpg"
+    },
+    "shortDesc": "柔軟羊羔絨觸感搭配可拆式金屬扣環，日常包袋與桌面療癒亮點",
+    "specs": {
+      "material": "高密度羊羔絨毛 + 燈芯絨帽飾 + 鋅合金扣環",
+      "size": "約 14 × 11 × 9 cm",
+      "package": "歐拉吊飾主體、防塵夾鏈袋"
+    }
+  },
+  {
+    "id": "prod-003",
+    "sku": "C01",
+    "name": "PULSE-65W GaN 氮化鎵三孔快充電源",
+    "category": "充電設備",
+    "price": 990,
+    "originalPrice": 1390,
+    "badge": "技術新品",
+    "variants": ["消光黑 65W", "極光白 65W"],
+    "famiUrl": "https://famistore.famiport.com.tw/",
+    "imageSource": {
+      "categoryCode": "chg",
+      "skuCode": "c01",
+      "role": "main",
+      "fileName": "chg_c01_main.svg"
+    },
+    "shortDesc": "第三代氮化鎵晶片雙 Type-C + USB-A 輸出，筆電手機一顆搞定",
+    "specs": {
+      "material": "V0 級阻燃 PC 磨砂外殼 + 折疊插腳",
+      "size": "52 × 52 × 30 mm / 118g",
+      "package": "65W 快充頭、說明書與保固卡"
+    }
+  },
+  {
+    "id": "prod-004",
+    "sku": "P01",
+    "name": "CORE-5000 超薄磁吸無線行動電源",
+    "category": "充電設備",
+    "price": 1290,
+    "originalPrice": 1680,
+    "badge": "輕薄首選",
+    "variants": ["5000mAh 鈦銀 (8.9mm)", "10000mAh 曜石黑"],
+    "famiUrl": "https://famistore.famiport.com.tw/",
+    "imageSource": {
+      "categoryCode": "pwr",
+      "skuCode": "p01",
+      "role": "main",
+      "fileName": "pwr_p01_main.svg"
+    },
+    "shortDesc": "8.9mm 極致輕薄貼合機身不擋鏡頭，支援 15W 磁吸與 PD 20W 有線快充",
+    "specs": {
+      "material": "陽極氧化鋁合金中框 + 親膚防滑塗層",
+      "size": "102 × 66 × 8.9 mm / 115g",
+      "package": "行動電源、USB-C 短線、保固卡"
+    }
+  },
+  {
+    "id": "prod-005",
+    "sku": "D01",
+    "name": "AERO-DESK CNC 懸浮鋁合金筆電增高架",
+    "category": "桌面工學",
+    "price": 1480,
+    "originalPrice": 1890,
+    "badge": "工程美學",
+    "variants": ["陽極銀標準版", "深空灰 360° 旋轉底座版"],
+    "famiUrl": "https://famistore.famiport.com.tw/",
+    "imageSource": {
+      "categoryCode": "desk",
+      "skuCode": "d01",
+      "role": "main",
+      "fileName": "desk_d01_main.svg"
+    },
+    "shortDesc": "無段式高扭力轉軸配合鏤空散熱槽，打造符合人體工學的極簡桌面",
+    "specs": {
+      "material": "4mm 加厚鋁合金噴砂陽極處理 + 醫療級矽膠條",
+      "size": "適用 11–17 吋筆電 / 承重達 8kg",
+      "package": "增高架本體、六角扳手、保護紙盒"
+    }
+  },
+  {
+    "id": "prod-006",
+    "sku": "L01",
+    "name": "HALO-BAR 智慧感應非對稱螢幕掛燈",
+    "category": "桌面工學",
+    "price": 1690,
+    "originalPrice": 2190,
+    "badge": "即將上架",
+    "variants": ["標準觸控版", "Pro 無線旋鈕版"],
+    "famiUrl": "",
+    "imageSource": {
+      "categoryCode": "lamp",
+      "skuCode": "l01",
+      "role": "main",
+      "fileName": "lamp_l01_main.svg"
+    },
+    "shortDesc": "Ra95 高演色性非對稱光學設計，螢幕零反光且支援自動補光調光",
+    "specs": {
+      "material": "航空級鋁合金燈體 + PC 光學導光條",
+      "size": "燈體長 450 mm / Type-C 供電",
+      "package": "螢幕掛燈、重力配重夾、供電線"
+    }
+  }
+]

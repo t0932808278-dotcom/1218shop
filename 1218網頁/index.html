@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER // LAB — 現代科技選物型錄｜全家好賣+ 直購平台</title>
+  <meta name="description" content="現代科技風格精選硬體與潮流選物型錄，採用一商品一連結直連全家好賣+，支援多視角規格檢視與離線快速瀏覽。" />
+  <style>
+    /* ==========================================================================
+       AETHER // LAB — 現代科技風設計系統 (Modern Tech Hardware Aesthetic)
+       ========================================================================== */
+    :root {
+      --bg-base: #07090e;
+      --bg-surface: #0d111a;
+      --bg-card: #111723;
+      --bg-elevated: #171f2f;
+      --bg-glass: rgba(13, 17, 26, 0.82);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-bright: #00e5ff;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --disabled-bg: #1e293b;
+      --disabled-text: #64748b;
+      --grid-line: rgba(56, 189, 248, 0.04);
+      --media-bg: radial-gradient(circle at 50% 45%, #1e293b 0%, #090d16 100%);
+      --thumb-bg: #0b101b;
+      --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+      --shadow-modal: 0 32px 80px -16px rgba(0, 0, 0, 0.9);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #ffffff;
+      --bg-surface: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-glass: rgba(255, 255, 255, 0.9);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(2, 132, 199, 0.38);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-bright: #0ea5e9;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-glow: rgba(2, 132, 199, 0.16);
+      --disabled-bg: #e2e8f0;
+      --disabled-text: #64748b;
+      --grid-line: rgba(2, 132, 199, 0.04);
+      --media-bg: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 100%);
+      --thumb-bg: #f8fafc;
+      --shadow-card: 0 12px 30px -14px rgba(15, 23, 42, 0.1);
+      --shadow-modal: 0 28px 70px -12px rgba(15, 23, 42, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ==========================================================================
+       Header / Top Tech Nav
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 0 20px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+    }
+
+    .header-search {
+      flex: 1;
+      max-width: 380px;
+      position: relative;
+    }
+
+    .header-search input {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px 0 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .header-search input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .header-search svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--success);
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* ==========================================================================
+       Hero Section — Flagship Hardware Showcase
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 52px 0 42px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -160px;
+      right: -120px;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .accent-gradient {
+      background: linear-gradient(90deg, var(--accent-bright), #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 10px 28px -8px var(--accent-glow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -6px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .metric-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Hero Flagship Interactive Card */
+    .hero-showcase {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .showcase-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .showcase-stage {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      background: var(--media-bg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+    }
+
+    .showcase-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      transition: transform 0.35s ease;
+    }
+
+    .showcase-stage:hover img {
+      transform: scale(1.03);
+    }
+
+    .showcase-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .showcase-tab {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .showcase-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       Filter & Toolbar
+       ========================================================================== */
+    .catalog-section {
+      padding: 24px 0 64px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 26px;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-chip input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .sort-select {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .catalog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       Product Grid & Cards
+       ========================================================================== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 22px 48px -18px var(--accent-glow);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--media-bg);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card-media.is-contain img {
+      object-fit: contain;
+      padding: 12px;
+    }
+
+    .product-card:hover .card-media img {
+      transform: scale(1.05);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(7, 9, 14, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-bright);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .card-sku {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(7, 9, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .card-gallery-count {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(7, 9, 14, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .card-title:hover {
+      color: var(--accent);
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .variant-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .variant-tag {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .variant-hint {
+      font-size: 0.73rem;
+      color: var(--warning);
+      background: var(--warning-soft);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 6px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.4;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-now {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .price-orig {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .discount-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-fami {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: filter 0.2s, transform 0.15s;
+    }
+
+    .btn-fami:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-fami-disabled {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--disabled-bg);
+      color: var(--disabled-text);
+      border: 1px dashed var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: not-allowed;
+    }
+
+    .btn-detail {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-detail:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       Workflow Strip & Footer
+       ========================================================================== */
+    .workflow-section {
+      padding: 20px 0 64px;
+    }
+
+    .workflow-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .workflow-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .wf-step {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .wf-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .wf-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .wf-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       Quick View Modal
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 7, 13, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 14px;
+      float: right;
+      margin: 14px 14px 0 0;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      padding: 26px;
+    }
+
+    .modal-gallery-main {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      background: var(--media-bg);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .modal-gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+    }
+
+    .modal-source-tag {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .modal-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .thumb-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: 8px;
+      border: 2px solid var(--border-subtle);
+      background: var(--thumb-bg);
+      overflow: hidden;
+      padding: 2px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .modal-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-sku-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+    }
+
+    .modal-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .modal-desc {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .modal-price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-variant-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .modal-variants {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modal-variant-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .modal-variant-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .modal-specs {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .spec-val {
+      color: var(--text-primary);
+    }
+
+    .modal-cta-wrap {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-cta-wrap .btn-fami,
+    .modal-cta-wrap .btn-fami-disabled {
+      height: 46px;
+      font-size: 0.96rem;
+      width: 100%;
+    }
+
+    /* Info Modal (FamiStore Guide) */
+    .guide-dialog {
+      max-width: 560px;
+      padding: 28px;
+    }
+
+    .guide-dialog h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .guide-dialog ul {
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .workflow-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 12px 0;
+      }
+      .header-search {
+        order: 3;
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      .status-pill {
+        display: none;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">AETHER // LAB</span>
+          <span class="brand-sub">TECH HARDWARE CATALOG</span>
+        </div>
+      </a>
+
+      <div class="header-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" type="search" placeholder="搜尋商品名稱、SKU（如 S01）或規格..." aria-label="搜尋商品" />
+      </div>
+
+      <div class="header-actions">
+        <span class="status-pill" title="已啟用一商品一連結直連機制">
+          <span class="pulse-dot"></span>
+          全家好賣+ 直購模式
+        </span>
+        <button id="guideBtn" class="btn-ghost" type="button">購買說明</button>
+        <button id="themeToggle" class="btn-ghost" type="button" aria-label="切換深淺主題">切換深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Showcase -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">NEXT-GEN WORKSPACE // 2026 COLLECTION</div>
+          <h1>
+            精密硬體工藝與<br />
+            <span class="accent-gradient">極簡科技生活選物</span>
+          </h1>
+          <p class="hero-desc">
+            精選航太鋁合金磁吸支架、GaN 氮化鎵快充與潮流桌面逸品。本型錄採用「一商品一連結」架構，點擊即可安全跳轉至對應「全家好賣+」賣場完成超商取貨付款。
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn-primary">
+              瀏覽全系列型錄
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button id="heroQuickViewBtn" class="btn-secondary" type="button">
+              檢視旗艦磁吸支架規格
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <div class="metric-val" id="metricTotal">06</div>
+              <div class="metric-label">精選科技硬體與選物</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">1 : 1</div>
+              <div class="metric-label">一商品一連結直連好賣+</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">OFFLINE</div>
+              <div class="metric-label">Base64 內嵌極速載入</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Flagship Showcase -->
+        <div class="hero-showcase" id="heroShowcase">
+          <div class="showcase-topbar">
+            <span id="heroSkuTag">FLAGSHIP // SKU S01</span>
+            <span id="heroImageMeta">stand_s01_main.png</span>
+          </div>
+          <div class="showcase-stage">
+            <img id="heroPreviewImg" src="" alt="MAG-X1 航太鋁合金磁吸折疊手機支架" />
+          </div>
+          <div class="showcase-tabs" id="heroTabs">
+            <button type="button" class="showcase-tab active" data-index="0">主圖外觀</button>
+            <button type="button" class="showcase-tab" data-index="1">精密爆炸圖</button>
+            <button type="button" class="showcase-tab" data-index="3">實景使用</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="toolbar">
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="商品分類篩選"></div>
+          <div class="toolbar-right">
+            <label class="toggle-chip">
+              <input type="checkbox" id="onlyAvailableToggle" />
+              僅顯示已開放賣場
+            </label>
+            <select id="sortSelect" class="sort-select" aria-label="商品排序">
+              <option value="default">精選排序</option>
+              <option value="price-asc">價格：由低到高</option>
+              <option value="price-desc">價格：由高到低</option>
+              <option value="discount">折扣優惠優先</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="resultCountText">顯示 0 項商品</span>
+          <span class="mono" style="font-size: 0.76rem;">點擊商品圖片可檢視完整多視角與技術規格</span>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- FamiStore One-to-One Workflow Strip -->
+    <section class="workflow-section">
+      <div class="container">
+        <div class="workflow-box">
+          <div class="workflow-header">
+            <div>
+              <span class="mono" style="font-size: 0.75rem; color: var(--accent);">CHECKOUT ARCHITECTURE</span>
+              <h2 style="font-size: 1.3rem; margin-top: 2px;">全家好賣+「一商品一連結」直購流程</h2>
+            </div>
+            <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">NO IN-SITE CHECKOUT · DIRECT FAMISTORE LINK</span>
+          </div>
+          <div class="workflow-steps">
+            <div class="wf-step">
+              <div class="wf-num">STEP // 01</div>
+              <div class="wf-title">檢視規格與多視角圖庫</div>
+              <div class="wf-desc">點擊任一商品進入規格詳情視窗，可切換實拍圖、結構分解圖並預覽可選款式與尺寸參數。</div>
+            </div>
+            <div class="wf-step">
+              <div class="wf-num">STEP // 02</div>
+              <div class="wf-title">確認多款式對應賣場提示</div>
+              <div class="wf-desc">若商品提供多款顏色或版本（共用同一賣場連結），請於跳轉至全家好賣+ 頁面後再次確認規格與數量。</div>
+            </div>
+            <div class="wf-step">
+              <div class="wf-num">STEP // 03</div>
+              <div class="wf-title">外部直連好賣+ 安全結帳</div>
+              <div class="wf-desc">點擊「前往好賣+ 購買」另開安全分頁，由全家便利商店官方平台完成取貨門市選擇與訂單成立。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 AETHER // LAB 現代科技選物型錄 — 支援離線 Base64 圖庫與語意化檔案管理</span>
+      <span class="mono">DATA: products.js · SCRIPT: scripts/images-to-base64.ps1</span>
+    </div>
+  </footer>
+
+  <!-- Quick View Product Modal -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="關閉視窗">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-grid" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- FamiStore Guide Modal -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-dialog guide-dialog">
+      <button type="button" class="modal-close" id="closeGuideModal" aria-label="關閉說明">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="mono" style="font-size: 0.74rem; color: var(--accent);">SHOPPING GUIDE</span>
+      <h3 id="guideTitle">全家好賣+ 購買與型錄維護說明</h3>
+      <ul>
+        <li><strong>一商品一連結：</strong>本站為純展示型錄，不建立站內購物車或金流頁。點擊有效商品的購買按鈕將另開分頁前往「全家好賣+」官方賣場下單。</li>
+        <li><strong>建置中狀態保護：</strong>尚未填入賣場網址的商品，系統會自動停用按鈕並顯示「賣場連結建置中」，避免誤導點擊。</li>
+        <li><strong>多規格款式確認：</strong>多規格商品共用同一個好賣+ 連結，下單前請務必於好賣+ 頁面再次確認所選規格與數量。</li>
+        <li><strong>離線與換圖維護：</strong>所有商品圖皆依 <code>{分類}_{代號}_{視角}</code> 規則壓縮並轉為 Base64 內嵌於 <code>products.js</code>，雙擊 <code>index.html</code> 即可離線運行。</li>
+      </ul>
+      <button type="button" class="btn-primary" id="confirmGuideBtn" style="width: 100%;">我瞭解了</button>
+    </div>
+  </div>
+
+  <!-- 載入 Base64 內嵌商品資料（支援離線雙擊開啟） -->
+  <script src="products.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const catalog = Array.isArray(window.PRODUCTS) || typeof PRODUCTS !== "undefined"
+        ? PRODUCTS
+        : [];
+
+      const state = {
+        category: "全部",
+        search: "",
+        sort: "default",
+        onlyAvailable: false,
+        activeProductId: null,
+        activeImageIndex: 0,
+        activeVariantIndex: 0
+      };
+
+      // DOM References
+      const productGrid = document.getElementById("productGrid");
+      const categoryPills = document.getElementById("categoryPills");
+      const searchInput = document.getElementById("searchInput");
+      const sortSelect = document.getElementById("sortSelect");
+      const onlyAvailableToggle = document.getElementById("onlyAvailableToggle");
+      const resultCountText = document.getElementById("resultCountText");
+      const metricTotal = document.getElementById("metricTotal");
+
+      const heroPreviewImg = document.getElementById("heroPreviewImg");
+      const heroImageMeta = document.getElementById("heroImageMeta");
+      const heroSkuTag = document.getElementById("heroSkuTag");
+      const heroTabs = document.getElementById("heroTabs");
+      const heroQuickViewBtn = document.getElementById("heroQuickViewBtn");
+
+      const productModal = document.getElementById("productModal");
+      const modalContent = document.getElementById("modalContent");
+      const closeProductModal = document.getElementById("closeProductModal");
+
+      const guideModal = document.getElementById("guideModal");
+      const guideBtn = document.getElementById("guideBtn");
+      const closeGuideModal = document.getElementById("closeGuideModal");
+      const confirmGuideBtn = document.getElementById("confirmGuideBtn");
+      const themeToggle = document.getElementById("themeToggle");
+
+      // Utilities
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /**
+       * 檢查 famiUrl 是否為有效且已設定的好賣+ 連結：
+       * 空字串、占位符號 ("...")、非 http(s) 皆判定為建置中。
+       */
+      function isValidFamiUrl(url) {
+        if (typeof url !== "string") return false;
+        const trimmed = url.trim();
+        if (!trimmed || trimmed === "#") return false;
+        if (trimmed.includes("...") || /placeholder/i.test(trimmed)) return false;
+        try {
+          const parsed = new URL(trimmed);
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function formatPrice(num) {
+        return "NT$ " + Number(num || 0).toLocaleString("zh-TW");
+      }
+
+      function getDiscountRate(price, originalPrice) {
+        if (!originalPrice || originalPrice <= price) return null;
+        const off = Math.round((1 - price / originalPrice) * 100);
+        return off > 0 ? `省 ${off}%` : null;
+      }
+
+      function getFallbackSvgDataUri(title) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450"><rect width="600" height="450" fill="#0f172a"/><text x="50%" y="50%" fill="#38bdf8" font-family="monospace" font-size="18" text-anchor="middle">${escapeHtml(title)}</text></svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      // Initialize Hero Showcase (Feature first product)
+      function initHero() {
+        metricTotal.textContent = String(catalog.length).padStart(2, "0");
+        const flagship = catalog[0];
+        if (!flagship) return;
+
+        heroSkuTag.textContent = `FLAGSHIP // SKU ${flagship.sku}`;
+
+        const setHeroImage = (idx) => {
+          const safeIdx = flagship.images && flagship.images[idx] ? idx : 0;
+          heroPreviewImg.src = (flagship.images && flagship.images[safeIdx]) || getFallbackSvgDataUri(flagship.name);
+          const srcMeta = flagship.imageSources && flagship.imageSources[safeIdx]
+            ? flagship.imageSources[safeIdx]
+            : flagship.imageSource;
+          heroImageMeta.textContent = srcMeta ? srcMeta.fileName : "preview";
+          heroTabs.querySelectorAll(".showcase-tab").forEach((btn) => {
+            btn.classList.toggle("active", Number(btn.dataset.index) === idx);
+          });
+        };
+
+        setHeroImage(0);
+
+        heroTabs.addEventListener("click", (e) => {
+          const btn = e.target.closest(".showcase-tab");
+          if (!btn) return;
+          setHeroImage(Number(btn.dataset.index));
+        });
+
+        heroQuickViewBtn.addEventListener("click", () => {
+          openQuickView(flagship.id);
+        });
+      }
+
+      // Render Category Filter Pills
+      function renderCategories() {
+        const categories = ["全部", ...new Set(catalog.map((p) => p.category).filter(Boolean))];
+        categoryPills.innerHTML = categories
+          .map((cat) => {
+            const activeClass = state.category === cat ? "active" : "";
+            const count = cat === "全部"
+              ? catalog.length
+              : catalog.filter((p) => p.category === cat).length;
+            return `<button type="button" class="cat-pill ${activeClass}" data-category="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
+          })
+          .join("");
+      }
+
+      // Filter & Sort Products
+      function getFilteredProducts() {
+        const q = state.search.trim().toLowerCase();
+        let list = catalog.filter((p) => {
+          if (state.category !== "全部" && p.category !== state.category) return false;
+          if (state.onlyAvailable && !isValidFamiUrl(p.famiUrl)) return false;
+          if (!q) return true;
+          const specText = p.specs ? Object.values(p.specs).join(" ") : "";
+          const haystack = `${p.name} ${p.sku} ${p.category} ${p.shortDesc} ${(p.variants || []).join(" ")} ${specText}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (state.sort === "price-asc") {
+          list = [...list].sort((a, b) => a.price - b.price);
+        } else if (state.sort === "price-desc") {
+          list = [...list].sort((a, b) => b.price - a.price);
+        } else if (state.sort === "discount") {
+          list = [...list].sort((a, b) => {
+            const da = a.originalPrice ? (a.originalPrice - a.price) / a.originalPrice : 0;
+            const db = b.originalPrice ? (b.originalPrice - b.price) / b.originalPrice : 0;
+            return db - da;
+          });
+        }
+        return list;
+      }
+
+      // Render Product Grid
+      function renderProducts() {
+        const items = getFilteredProducts();
+        resultCountText.textContent = `顯示 ${items.length} / ${catalog.length} 項商品`;
+
+        if (items.length === 0) {
+          productGrid.innerHTML = `
+            <div class="empty-state">
+              <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">找不到符合條件的商品</p>
+              <p style="font-size: 0.86rem;">請嘗試清除搜尋關鍵字或切換其他商品分類。</p>
+            </div>
+          `;
+          return;
+        }
+
+        productGrid.innerHTML = items.map((p) => {
+          const validUrl = isValidFamiUrl(p.famiUrl);
+          const mainImg = (p.images && p.images[0]) || getFallbackSvgDataUri(p.name);
+          const isPngOrSvg = mainImg.startsWith("data:image/png") || mainImg.startsWith("data:image/svg");
+          const discountLabel = getDiscountRate(p.price, p.originalPrice);
+          const hasMultiVariants = Array.isArray(p.variants) && p.variants.length > 1;
+          const imgCount = Array.isArray(p.images) ? p.images.length : 0;
+
+          const buyButtonHtml = validUrl
+            ? `<a href="${escapeHtml(p.famiUrl)}" target="_blank" rel="noopener noreferrer" class="btn-fami">
+                前往好賣+ 購買
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>`
+            : `<button type="button" class="btn-fami-disabled" disabled aria-disabled="true" title="尚未填入好賣+ 賣場連結">
+                賣場連結建置中
+              </button>`;
+
+          const variantTagsHtml = (p.variants || [])
+            .map((v) => `<span class="variant-tag">${escapeHtml(v)}</span>`)
+            .join("");
+
+          const multiVariantNotice = hasMultiVariants
+            ? `<div class="variant-hint">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:2px;">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>共 ${p.variants.length} 款規格 · 請於好賣+ 頁面再次確認規格/數量</span>
+              </div>`
+            : "";
+
+          return `
+            <article class="product-card" data-id="${escapeHtml(p.id)}">
+              <div class="card-media ${isPngOrSvg ? "is-contain" : ""}" data-open-modal="${escapeHtml(p.id)}">
+                <img src="${mainImg}" alt="${escapeHtml(p.name)}" loading="lazy" />
+                ${p.badge ? `<span class="card-badge">${escapeHtml(p.badge)}</span>` : ""}
+                <span class="card-sku">SKU // ${escapeHtml(p.sku)}</span>
+                ${imgCount > 1 ? `<span class="card-gallery-count">⊞ ${imgCount} 視角</span>` : ""}
+              </div>
+              <div class="card-body">
+                <div class="card-cat-row">
+                  <span>${escapeHtml(p.category)}</span>
+                  <span style="color: ${validUrl ? "var(--success)" : "var(--text-muted)"};">
+                    ${validUrl ? "● 好賣+ 現貨直連" : "○ 賣場建置中"}
+                  </span>
+                </div>
+                <h3 class="card-title" data-open-modal="${escapeHtml(p.id)}">${escapeHtml(p.name)}</h3>
+                <p class="card-desc">${escapeHtml(p.shortDesc)}</p>
+                <div class="variant-list">${variantTagsHtml}</div>
+                ${multiVariantNotice}
+                <div class="card-footer">
+                  <div class="price-row">
+                    <div class="price-group">
+                      <span class="price-now">${formatPrice(p.price)}</span>
+                      ${p.originalPrice > p.price ? `<span class="price-orig">${formatPrice(p.originalPrice)}</span>` : ""}
+                    </div>
+                    ${discountLabel ? `<span class="discount-pill">${discountLabel}</span>` : ""}
+                  </div>
+                  <div class="card-actions">
+                    ${buyButtonHtml}
+                    <button type="button" class="btn-detail" data-open-modal="${escapeHtml(p.id)}">規格詳情</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Open Quick View Modal
+      function openQuickView(productId) {
+        const p = catalog.find((item) => item.id === productId);
+        if (!p) return;
+        state.activeProductId = productId;
+        state.activeImageIndex = 0;
+        state.activeVariantIndex = 0;
+        renderQuickViewModal(p);
+        productModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function renderQuickViewModal(p) {
+        const images = Array.isArray(p.images) && p.images.length > 0
+          ? p.images
+          : [getFallbackSvgDataUri(p.name)];
+        const activeImg = images[state.activeImageIndex] || images[0];
+        const activeSource = (p.imageSources && p.imageSources[state.activeImageIndex]) || p.imageSource || {};
+        const validUrl = isValidFamiUrl(p.famiUrl);
+        const hasMultiVariants = Array.isArray(p.variants) && p.variants.length > 1;
+        const discountLabel = getDiscountRate(p.price, p.originalPrice);
+
+        const thumbsHtml = images.length > 1
+          ? `<div class="modal-thumbs">
+              ${images.map((src, idx) => `
+                <button type="button" class="thumb-btn ${idx === state.activeImageIndex ? "active" : ""}" data-thumb-index="${idx}" aria-label="切換第 ${idx + 1} 張圖片">
+                  <img src="${src}" alt="${escapeHtml(p.name)} 視角 ${idx + 1}" />
+                </button>
+              `).join("")}
+            </div>`
+          : "";
+
+        const variantsHtml = (p.variants || []).length > 0
+          ? `<div class="modal-variant-group">
+              <label>可選款式 / 規格參考（共 ${p.variants.length} 款）</label>
+              <div class="modal-variants">
+                ${p.variants.map((v, idx) => `
+                  <button type="button" class="modal-variant-btn ${idx === state.activeVariantIndex ? "active" : ""}" data-variant-index="${idx}">
+                    ${escapeHtml(v)}
+                  </button>
+                `).join("")}
+              </div>
+            </div>`
+          : "";
+
+        const multiVariantNotice = hasMultiVariants
+          ? `<div class="variant-hint">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:2px;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span><strong>多規格共用賣場提醒：</strong>此商品之不同規格共用同一全家好賣+ 賣場，點擊前往後<strong>請於好賣+ 頁面再次確認規格/數量</strong>。</span>
+            </div>`
+          : "";
+
+        const specEntries = [
+          { label: "材質結構", val: p.specs && p.specs.material },
+          { label: "尺寸重量", val: p.specs && p.specs.size },
+          { label: "包裝內容", val: p.specs && p.specs.package }
+        ].filter((s) => s.val);
+
+        const ctaHtml = validUrl
+          ? `<a href="${escapeHtml(p.famiUrl)}" target="_blank" rel="noopener noreferrer" class="btn-fami">
+              前往全家好賣+ 購買（另開分頁）
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>`
+          : `<button type="button" class="btn-fami-disabled" disabled aria-disabled="true">
+              賣場連結建置中（尚未開放外部購買）
+            </button>`;
+
+        modalContent.innerHTML = `
+          <div>
+            <div class="modal-gallery-main">
+              <img src="${activeImg}" alt="${escapeHtml(p.name)}" />
+            </div>
+            <div class="modal-source-tag">
+              <span>FILE: ${escapeHtml(activeSource.fileName || "N/A")}</span>
+              <span>CAT: ${escapeHtml(activeSource.categoryCode || "-")} · SKU: ${escapeHtml(activeSource.skuCode || "-")} · ROLE: ${escapeHtml(activeSource.role || "-")}</span>
+            </div>
+            ${thumbsHtml}
+          </div>
+
+          <div class="modal-info">
+            <div class="modal-sku-row">
+              <span>${escapeHtml(p.category)}</span>
+              <span>//</span>
+              <span>SKU: ${escapeHtml(p.sku)}</span>
+              ${p.badge ? `<span class="discount-pill">${escapeHtml(p.badge)}</span>` : ""}
+            </div>
+            <h2 class="modal-title" id="modalTitle">${escapeHtml(p.name)}</h2>
+            <p class="modal-desc">${escapeHtml(p.shortDesc)}</p>
+
+            <div class="modal-price-box">
+              <span class="price-now" style="font-size: 1.55rem;">${formatPrice(p.price)}</span>
+              ${p.originalPrice > p.price ? `<span class="price-orig">${formatPrice(p.originalPrice)}</span>` : ""}
+              ${discountLabel ? `<span class="discount-pill">${discountLabel}</span>` : ""}
+            </div>
+
+            ${variantsHtml}
+            ${multiVariantNotice}
+
+            <div class="modal-specs">
+              ${specEntries.map((s) => `
+                <div class="spec-row">
+                  <div class="spec-key">${escapeHtml(s.label)}</div>
+                  <div class="spec-val">${escapeHtml(s.val)}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="modal-cta-wrap">
+              ${ctaHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      function closeModals() {
+        productModal.classList.remove("open");
+        guideModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      // Event Listeners
+      categoryPills.addEventListener("click", (e) => {
+        const pill = e.target.closest(".cat-pill");
+        if (!pill) return;
+        state.category = pill.dataset.category;
+        renderCategories();
+        renderProducts();
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderProducts();
+      });
+
+      sortSelect.addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderProducts();
+      });
+
+      onlyAvailableToggle.addEventListener("change", (e) => {
+        state.onlyAvailable = e.target.checked;
+        renderProducts();
+      });
+
+      productGrid.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-open-modal]");
+        if (!trigger) return;
+        openQuickView(trigger.dataset.openModal);
+      });
+
+      modalContent.addEventListener("click", (e) => {
+        const p = catalog.find((item) => item.id === state.activeProductId);
+        if (!p) return;
+
+        const thumbBtn = e.target.closest("[data-thumb-index]");
+        if (thumbBtn) {
+          state.activeImageIndex = Number(thumbBtn.dataset.thumbIndex);
+          renderQuickViewModal(p);
+          return;
+        }
+
+        const varBtn = e.target.closest("[data-variant-index]");
+        if (varBtn) {
+          state.activeVariantIndex = Number(varBtn.dataset.variantIndex);
+          renderQuickViewModal(p);
+        }
+      });
+
+      closeProductModal.addEventListener("click", closeModals);
+      closeGuideModal.addEventListener("click", closeModals);
+      confirmGuideBtn.addEventListener("click", closeModals);
+
+      guideBtn.addEventListener("click", () => {
+        guideModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+
+      [productModal, guideModal].forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) closeModals();
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModals();
+      });
+
+      themeToggle.addEventListener("click", () => {
+        const html = document.documentElement;
+        const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", next);
+        themeToggle.textContent = next === "dark" ? "切換淺色" : "切換深色";
+      });
+
+      // Boot
+      initHero();
+      renderCategories();
+      renderProducts();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg3" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </radialGradient>
+    <linearGradient id="alu" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg3)"/>
+  <g opacity="0.14" stroke="#38BDF8" stroke-width="1">
+    <path d="M0 440 H800 M120 440 L40 580 M680 440 L760 580 M400 440 V580"/>
+  </g>
+  <ellipse cx="400" cy="465" rx="230" ry="22" fill="#000" opacity="0.55"/>
+  <!-- Base Plate -->
+  <polygon points="240,450 560,450 595,432 275,432" fill="url(#alu)"/>
+  <!-- Dual Hinged Arm -->
+  <polygon points="340,436 375,436 455,260 420,260" fill="#64748B" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="358" cy="436" r="10" fill="#38BDF8"/>
+  <circle cx="438" cy="260" r="10" fill="#38BDF8"/>
+  <!-- Top Ventilated Laptop Deck -->
+  <polygon points="180,220 570,170 630,245 240,295" fill="url(#alu)" stroke="#F8FAFC" stroke-width="1.5"/>
+  <!-- Cooling Cutouts -->
+  <rect x="295" y="218" width="160" height="28" rx="14" transform="rotate(-7.2 375 232)" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+  <rect x="330" y="258" width="120" height="14" rx="7" transform="rotate(-7.2 390 265)" fill="#0F172A"/>
+  <!-- Front Lip Stoppers -->
+  <rect x="242" y="278" width="42" height="14" rx="4" transform="rotate(-7.2 263 285)" fill="#334155"/>
+  <rect x="520" y="242" width="42" height="14" rx="4" transform="rotate(-7.2 541 249)" fill="#334155"/>
+  <text x="40" y="565" fill="#38BDF8" font-family="monospace" font-size="13" letter-spacing="2" opacity="0.85">CNC ALUMINUM DESK RISER</text>
+</svg>
